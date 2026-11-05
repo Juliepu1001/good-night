@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>樂齡復健 - 首頁</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
   :root {
     --bg: #faeaff;
@@ -38,56 +39,38 @@
   }
 
   /* 導覽列 */
-  nav {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
+  nav { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
   .avatar {
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    background: #fff;
-    display: grid; place-items: center;
-    flex-shrink: 0;
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 1px solid var(--line); background: #fff;
+    display: grid; place-items: center; flex-shrink: 0;
   }
   .avatar svg { width: 36px; height: 36px; }
   .menu {
-    display: flex;
-    flex: 1;
-    justify-content: center;
-    gap: clamp(20px, 5vw, 70px);
-    list-style: none;
+    display: flex; flex: 1; flex-wrap: wrap; justify-content: center;
+    gap: 8px clamp(16px, 3vw, 44px); list-style: none;
   }
   .menu a {
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 1.25rem;
-    padding: 6px 4px;
-    border-bottom: 3px solid transparent;
+    color: var(--ink); text-decoration: none; font-size: 1.25rem;
+    padding: 6px 4px; border-bottom: 3px solid transparent;
   }
   .menu a:hover, .menu a.active { border-bottom-color: var(--done); }
-  .logout { color: var(--muted); font-size: 1.1rem; }
+  .logout { color: var(--muted); font-size: 1.1rem; text-decoration: none; }
+  .menu { padding: 0; margin: 0; }
+  .box h2 { margin-bottom: 0; }
 
   /* 版面 */
   .layout {
-    display: grid;
-    grid-template-columns: 1fr 2.1fr;
-    grid-template-rows: auto 1fr;
-    gap: 24px;
+    display: grid; grid-template-columns: 1fr 2.1fr;
+    grid-template-rows: auto 1fr; gap: 24px;
   }
   .box {
     background: var(--panel);
     border: 2px solid var(--line);
     border-radius: 14px;
-  }
-  .box {
     transition: box-shadow .2s ease, transform .2s ease;
   }
-  .box:hover,
-  .box:active,
-  .box:focus-within {
+  .box:hover, .box:active, .box:focus-within {
     box-shadow: 0 10px 24px rgba(111, 90, 170, .35);
     transform: translateY(-3px);
   }
@@ -95,75 +78,42 @@
     .box { transition: none; }
     .box:hover, .box:active, .box:focus-within { transform: none; }
   }
-  .box h2 {
-    font-size: 1.9rem;
-    font-weight: 400;
-    text-align: center;
-    padding: 10px 16px 6px;
-  }
+  .box h2 { font-size: 1.9rem; font-weight: 400; text-align: center; padding: 10px 16px 6px; }
 
   /* 今日任務 */
-  .tasks {
-    grid-row: 1 / 3;
-    border-radius: 36px;
-    padding: 8px 24px 24px;
-  }
+  .tasks { grid-row: 1 / 3; border-radius: 36px; padding: 8px 24px 24px; }
   .tasks h2 { border-bottom: 3px solid var(--ink); padding-bottom: 12px; margin-bottom: 4px; }
   .task {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 0;
-    border-bottom: 2px solid var(--line);
-    font-size: 1.15rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 0; border-bottom: 2px solid var(--line); font-size: 1.15rem;
   }
   .task button {
-    width: 56px; height: 56px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    border: 3px solid var(--line);
-    background: transparent;
-    cursor: pointer;
-    font-size: 1.5rem;
-    color: #fff;
+    width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%;
+    border: 3px solid var(--line); background: transparent;
+    cursor: pointer; font-size: 1.5rem; color: #fff;
   }
   .task button:focus-visible { outline: 3px solid var(--done); outline-offset: 2px; }
   .task.done span { text-decoration: line-through; color: var(--muted); }
   .task.done button { background: var(--done); border-color: var(--done); }
 
-  /* 推薦 / 廣告 */
-  .banner {
-    position: relative;
-    height: 280px;
-    overflow: hidden;
-    padding: 0;
-  }
+  /* 推薦 / 廣告輪播 */
+  .banner { position: relative; height: 280px; overflow: hidden; padding: 0; }
   .slide {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: contain;
-    background: #fff;
-    opacity: 0;
-    transition: opacity .5s ease;
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; background: #fff; opacity: 0; transition: opacity .5s ease;
   }
   .slide.cover { object-fit: cover; }
   .slide.show { opacity: 1; }
   .banner .arrow {
     position: absolute; top: 50%; transform: translateY(-50%);
-    width: 48px; height: 48px; border-radius: 50%;
-    border: none; cursor: pointer;
-    background: rgba(255,255,255,.8); color: #555;
-    font-size: 1.8rem; line-height: 1;
+    width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(255,255,255,.8); color: #555; font-size: 1.8rem; line-height: 1;
     box-shadow: 0 2px 8px rgba(0,0,0,.25);
   }
   .banner .arrow:hover { background: #fff; color: var(--done); }
   .banner #prev { left: 12px; }
   .banner #next { right: 12px; }
-  .dots {
-    position: absolute; bottom: 10px; left: 0; right: 0;
-    display: flex; justify-content: center; gap: 10px;
-  }
+  .dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
   .dots button {
     width: 12px; height: 12px; border-radius: 50%;
     border: 1px solid #555; background: rgba(255,255,255,.8); cursor: pointer;
@@ -171,64 +121,67 @@
   .dots button.on { background: var(--done); border-color: var(--done); }
 
   /* 下方兩格 */
-  .bottom {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
+  .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .bottom .box { min-height: 250px; padding-bottom: 20px; }
-
   .ring {
-    --pct: 0;
-    width: 150px; height: 150px;
-    margin: 16px auto 0;
-    border-radius: 50%;
+    --pct: 0; width: 150px; height: 150px; margin: 16px auto 0; border-radius: 50%;
     background: conic-gradient(var(--done) calc(var(--pct) * 1%), #ddd 0);
     display: grid; place-items: center;
   }
   .ring b {
-    width: 108px; height: 108px;
-    border-radius: 50%;
-    background: var(--panel);
-    display: grid; place-items: center;
-    font-size: 1.8rem; font-weight: 500;
+    width: 108px; height: 108px; border-radius: 50%; background: var(--panel);
+    display: grid; place-items: center; font-size: 1.8rem; font-weight: 500;
   }
   .today-list { list-style: none; padding: 8px 24px; font-size: 1.15rem; }
   .today-list li { padding: 10px 0; border-bottom: 1px dashed var(--line); }
   .today-list li:last-child { border-bottom: none; }
 
-
   html { scroll-behavior: smooth; }
   [id] { scroll-margin-top: 16px; }
+
+  /* 影片 */
+  .video { margin-top: 24px; padding-bottom: 24px; }
+  .video-wrap {
+    position: relative; width: min(100% - 56px, 800px); margin: 8px auto 0;
+    aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000;
+  }
+  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* 測驗 */
   .quiz { margin-top: 24px; padding-bottom: 24px; }
   .quiz-body { padding: 8px 28px 0; }
   .q-meta { display: flex; justify-content: space-between; color: #555; font-size: 1.05rem; margin-bottom: 10px; }
   .q-text { font-size: 1.4rem; margin-bottom: 16px; }
   .q-options { display: grid; gap: 12px; }
-  .q-options button {
-    text-align: left; font: inherit; font-size: 1.15rem;
-    padding: 14px 18px; border-radius: 12px;
-    border: 2px solid var(--line); background: #fff; cursor: pointer;
-    transition: background .15s, border-color .15s;
-  }
-  .q-options button:hover:not(:disabled) { background: #efe9fb; border-color: var(--done); }
-  .q-options button:disabled { cursor: default; }
-  .q-options button.correct { background: #dff5e3; border-color: #3a9b57; }
-  .q-options button.wrong { background: #fde2e2; border-color: #d64545; }
+  .btn:not(:disabled):hover { filter: brightness(1.1); }
+  .q-options .btn { text-align: left; }
+  .q-options .btn-success:disabled, .q-options .btn-danger:disabled { opacity: 1; }
   .q-feedback { min-height: 1.6em; margin: 14px 0 6px; font-size: 1.1rem; }
-  .q-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-  .btn {
-    font: inherit; font-size: 1.1rem; padding: 12px 24px; border-radius: 999px;
-    border: none; cursor: pointer; color: #fff; background: var(--done);
-  }
-  .btn:disabled { background: #bbb; cursor: not-allowed; }
-  .btn-alt { background: linear-gradient(90deg, var(--blue), var(--pink)); }
-  .btn-ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+  .q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
   .q-result {
     margin-top: 18px; padding: 18px 22px; border-radius: 14px;
     background: #fff; border: 2px solid var(--done); font-size: 1.2rem; line-height: 1.8;
   }
   .q-result b { font-size: 1.8rem; color: var(--done); }
+
+  /* 運動項目檢查 */
+  .ex { margin-top: 24px; padding-bottom: 24px; }
+  .ex-body { padding: 8px 28px 0; }
+  .ex-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .ex-row label { font-size: 1.2rem; }
+  .ex-row input {
+    font: inherit; font-size: 1.25rem; flex: 1; min-width: 200px;
+    padding: 12px 16px; border: 2px solid var(--line); border-radius: 12px;
+  }
+  .ex-row input:focus-visible { outline: 3px solid var(--done); outline-offset: 2px; }
+  .ex-out {
+    display: block; margin-top: 16px; padding: 16px 20px; border-radius: 14px;
+    font-size: 1.2rem; line-height: 1.8; border: 2px solid;
+  }
+  .ex-out[hidden] { display: none; }
+  .ok   { background: #dff5e3; border-color: #3a9b57; }
+  .no   { background: #fde2e2; border-color: #d64545; }
+  .info { background: #fff;    border-color: var(--done); }
 
   /* 互動彩蛋 */
   .confetti { position: fixed; width: 10px; height: 14px; border-radius: 2px; pointer-events: none; z-index: 999; }
@@ -262,7 +215,9 @@
       <ul class="menu">
         <li><a href="#home" class="active">首頁</a></li>
         <li><a href="#courses">復健課程</a></li>
+        <li><a href="#video">推薦影片</a></li>
         <li><a href="#quiz">復健測驗</a></li>
+        <li><a href="#exercise">運動檢查</a></li>
         <li><a href="#quiz-result" id="navScore">成績紀錄</a></li>
       </ul>
       <a href="#" class="logout">登出</a>
@@ -277,8 +232,8 @@
 
       <!-- 課程推薦 / 廣告 -->
       <section class="box banner" aria-label="課程推薦" aria-roledescription="輪播">
-        <img src="./images/ad1 (1).jpg" width="1000" height="333" alt="要復健" >
-        <img src="./images/ad2.jpg" width="1000" height="333" alt="社區推薦" >
+        <img id="slide1" class="slide cover show" src="./images/ad1 (1).jpg" alt="記得做復健！">
+        <img id="slide2" class="slide" src="./images/ad1 (2).jpg" alt="社區長者活動與延緩失能課程海報">
         <button class="arrow" id="prev" aria-label="上一則">&lt;</button>
         <button class="arrow" id="next" aria-label="下一則">&gt;</button>
         <div class="dots" id="dots"></div>
@@ -296,6 +251,17 @@
       </div>
     </main>
 
+    <!-- 推薦影片 -->
+    <section class="box video" id="video" aria-labelledby="v-title">
+      <h2 id="v-title">推薦影片</h2>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/9NDVwBBZzek?start=1"
+          title="YouTube video player" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </section>
+
     <!-- 復健知識測驗 -->
     <section class="box quiz" id="quiz" aria-labelledby="q-title">
       <h2 id="q-title">復健知識測驗</h2>
@@ -305,11 +271,24 @@
         <div class="q-options" id="qOptions"></div>
         <p class="q-feedback" id="qFeedback" role="status"></p>
         <div class="q-actions">
-          <button id="qNext" class="btn" disabled>下一題</button>
-          <button id="qShow" class="btn btn-alt">顯示成績</button>
-          <button id="qReset" class="btn btn-ghost">重新測驗</button>
+          <button id="qNext" class="btn btn-primary" style="background: linear-gradient(#7fd0ff, #0d6efd); border-color: #0d6efd;" disabled>下一題</button>
+          <button id="qShow" class="btn btn-success" style="background: linear-gradient(#b6f0a0, #198754); border-color: #198754;">顯示成績</button>
+          <button id="qReset" class="btn btn-outline-danger btn-sm">重新測驗</button>
         </div>
         <div class="q-result" id="quiz-result" hidden></div>
+      </div>
+    </section>
+
+    <!-- 運動項目檢查 -->
+    <section class="box ex" id="exercise" aria-labelledby="ex-title">
+      <h2 id="ex-title">運動項目檢查</h2>
+      <div class="ex-body">
+        <div class="ex-row">
+          <label for="exName">運動項目</label>
+          <input type="text" id="exName" placeholder="例如：太極拳、慢跑" size="20">
+          <button id="exBtn" class="btn btn-primary" style="background: linear-gradient(#f8939f, #7a6cc0); border-color: #7a6cc0;">判斷是否適合</button>
+        </div>
+        <output id="exOut" for="exName" class="ex-out" hidden></output>
       </div>
     </section>
 
@@ -317,7 +296,9 @@
 </div>
 
 <script>
-  // 範例資料：可改成從後端取得
+  const $ = id => document.getElementById(id);
+
+  // ===== 今日任務 =====
   const tasks = [
     { name: "肩膀伸展", done: false },
     { name: "膝蓋彎曲", done: false },
@@ -326,14 +307,11 @@
     { name: "平衡訓練", done: false },
   ];
   const courses = ["早晨暖身 10 分鐘", "下肢肌力 15 分鐘"];
-
-  const listEl = document.getElementById("taskList");
-  const ring = document.getElementById("ring");
-  const pct = document.getElementById("pct");
+  const listEl = $("taskList"), ring = $("ring"), pct = $("pct");
 
   function render() {
     listEl.innerHTML = "";
-    tasks.forEach((t, i) => {
+    tasks.forEach(t => {
       const row = document.createElement("div");
       row.className = "task" + (t.done ? " done" : "");
       row.innerHTML = `<span>${t.name}</span>
@@ -353,30 +331,27 @@
     ring.style.setProperty("--pct", p);
     pct.textContent = p + "%";
   }
+  $("courseList").innerHTML = courses.map(c => `<li>${c}</li>`).join("");
 
-  document.getElementById("courseList").innerHTML =
-    courses.map(c => `<li>${c}</li>`).join("");
-
-  // 推薦輪播
-  const slides = [...document.querySelectorAll(".slide")];
-  const dotsEl = document.getElementById("dots");
+  // ===== 推薦輪播 =====
+  const slideIds = ["slide1", "slide2"];
+  const dotsEl = $("dots");
   let bannerIdx = 0, timer;
-  slides.forEach((_, i) => {
+  slideIds.forEach((id, i) => {
     const d = document.createElement("button");
-    d.setAttribute("aria-label", `第 ${i + 1} 則`);
+    d.setAttribute("aria-label", `切換到第 ${i + 1} 張`);
     d.onclick = () => { go(i); restart(); };
     dotsEl.appendChild(d);
   });
   function go(i) {
-    bannerIdx = (i + slides.length) % slides.length;
-    slides.forEach((el, k) => el.classList.toggle("show", k === bannerIdx));
+    bannerIdx = (i + slideIds.length) % slideIds.length;
+    slideIds.forEach((id, k) => $(id).classList.toggle("show", k === bannerIdx));
     [...dotsEl.children].forEach((el, k) => el.classList.toggle("on", k === bannerIdx));
   }
   function restart() { clearInterval(timer); timer = setInterval(() => go(bannerIdx + 1), 5000); }
-  document.getElementById("next").onclick = () => { go(bannerIdx + 1); restart(); };
-  document.getElementById("prev").onclick = () => { go(bannerIdx - 1); restart(); };
+  $("next").onclick = () => { go(bannerIdx + 1); restart(); };
+  $("prev").onclick = () => { go(bannerIdx - 1); restart(); };
   go(0); restart();
-
 
   // ===== 互動彩蛋 =====
   function celebrate(x, y, text, count = 24) {
@@ -423,9 +398,7 @@
       why: "緩慢且姿勢正確，才能鍛鍊腿部肌力又保護膝蓋。" },
   ];
   const POINT = 10;
-  let qi = 0, qTotal = 0, qDone = new Array(quiz.length).fill(null); // null=未作答, true/false
-
-  const $ = id => document.getElementById(id);
+  let qi = 0, qTotal = 0, qDone = new Array(quiz.length).fill(null);
 
   function showQuestion() {
     const item = quiz[qi];
@@ -436,6 +409,7 @@
     $("qOptions").innerHTML = "";
     item.opts.forEach((text, i) => {
       const b = document.createElement("button");
+      b.className = "btn btn-outline-primary btn-lg";
       b.textContent = `${"ABC"[i]}. ${text}`;
       b.onclick = () => answer(i);
       $("qOptions").appendChild(b);
@@ -450,14 +424,14 @@
     [...btns].forEach(b => b.disabled = true);
     const ok = i === item.ans;
     qDone[qi] = ok;
-    btns[item.ans].classList.add("correct");
+    btns[item.ans].classList.replace("btn-outline-primary", "btn-success");
     const rr = btns[i].getBoundingClientRect();
     if (ok) {
       celebrate(rr.left + rr.width / 2, rr.top + rr.height / 2, `+${POINT} 分 ✨`);
-      qTotal += POINT;                      // 答對加分
+      qTotal += POINT;
       $("qFeedback").textContent = `✅ 答對了！+${POINT} 分。${item.why}`;
     } else {
-      btns[i].classList.add("wrong");
+      btns[i].classList.replace("btn-outline-primary", "btn-danger");
       btns[i].animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }], { duration: 300 });
       $("qFeedback").textContent = `❌ 答錯了，正確答案是 ${"ABC"[item.ans]}。${item.why}`;
     }
@@ -468,7 +442,6 @@
 
   $("qNext").onclick = () => { if (qi < quiz.length - 1) { qi++; showQuestion(); } };
 
-  // 顯示成績按鈕
   $("qShow").onclick = () => {
     const answered = qDone.filter(v => v !== null).length;
     const correct = qDone.filter(v => v === true).length;
@@ -483,13 +456,61 @@
   $("qReset").onclick = () => {
     qi = 0; qTotal = 0; qDone.fill(null);
     $("quiz-result").hidden = true;
-    $("navScore").onclick = e => { e.preventDefault(); $("qShow").click(); };
-
-  showQuestion();
+    showQuestion();
   };
 
-  showQuestion();
+  $("navScore").onclick = e => { e.preventDefault(); $("qShow").click(); };
 
+  // ===== 運動項目檢查（if / else if / else）=====
+  const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function judgeExercise() {
+    const raw = $("exName").value.trim();
+    const name = raw.toLowerCase();
+    const out = $("exOut");
+    out.hidden = false;
+
+    // 適合長者的三大類（用關鍵字比對）
+    const aerobic  = ["快走", "慢跑", "游泳", "自行車", "飛輪", "有氧操"];
+    const strength = ["舉腿", "彈力帶", "水瓶", "靠牆深蹲", "四頭肌"];
+    const balance  = ["提腳跟", "單腿後舉", "伸展", "太極"];
+    const has = list => list.some(k => name.includes(k));
+
+    let cls, msg;
+    if (name == "") {
+      cls = "info";
+      msg = "請先輸入運動項目。";
+    } else if (has(aerobic)) {
+      cls = "ok";
+      msg = `✅ 「${esc(raw)}」適合長者：<b>低衝擊有氧運動</b><br>
+        好處：促進血液循環、增強心肺耐力。<br>
+        頻率：每週 5 天、每天 20 至 30 分鐘。`;
+    } else if (has(strength)) {
+      cls = "ok";
+      msg = `✅ 「${esc(raw)}」適合長者：<b>肌力訓練</b><br>
+        好處：強化肌肉與骨骼密度，預防肌少症與骨折。<br>
+        頻率：每週至少 2 天（中間間隔 2 天休息）。`;
+    } else if (has(balance)) {
+      cls = "ok";
+      msg = `✅ 「${esc(raw)}」適合長者：<b>平衡與柔軟度訓練</b><br>
+        好處：訓練核心與下肢穩定性，大幅降低跌倒風險。`;
+    } else {
+      cls = "no";
+      msg = `❌ 「${esc(raw)}」不適合長者。<br>
+        適合的運動有：快走、游泳、騎自行車、坐姿舉腿、彈力帶划船、太極拳等。`;
+    }
+
+    out.className = "ex-out " + cls;
+    out.innerHTML = msg;
+    if (cls == "ok") {
+      const r = $("exBtn").getBoundingClientRect();
+      celebrate(r.left + r.width / 2, r.top, "適合！👍");
+    }
+  }
+  $("exBtn").onclick = judgeExercise;
+  $("exName").addEventListener("keydown", e => { if (e.key === "Enter") judgeExercise(); });
+
+  showQuestion();
   render();
 </script>
 </body>
