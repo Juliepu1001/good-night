@@ -176,6 +176,15 @@
   .no { background: #fde2e2; border-color: #d64545; }
   .info { background: #fff; border-color: var(--done); }
 
+  /* BMI 測試 */
+  .warn { background: #fff4d6; border-color: #d9a21b; }
+  .bmi-bar { position: relative; height: 18px; margin: 18px 0 6px; border-radius: 999px;
+    background: linear-gradient(90deg,
+      #7fb4ff 0 20.5%, #6fcf97 20.5% 45.5%, #ffc94d 45.5% 59%, #ff9f5a 59% 72.7%, #f8939f 72.7% 100%); }
+  .bmi-pin { position: absolute; top: -6px; width: 6px; height: 30px; background: var(--ink);
+    border-radius: 3px; transform: translateX(-50%); transition: left .6s ease; }
+  .bmi-scale { display: flex; justify-content: space-between; font-size: .85rem; color: #555; }
+
   /* ===== 鋼琴 ===== */
   .piano { margin-top: 24px; padding-bottom: 24px; }
   .p-wrap { padding: 8px 28px 0; }
@@ -260,6 +269,7 @@
         <li><a href="#video">推薦影片</a></li>
         <li><a href="#quiz">復健測驗</a></li>
         <li><a href="#exercise">運動檢查</a></li>
+        <li><a href="#bmi">BMI測試</a></li>
         <li><a href="#piano">鋼琴</a></li>
         <li><a href="#quiz-result" id="navScore">成績紀錄</a></li>
       </ul>
@@ -327,6 +337,23 @@
           <button id="exBtn" class="btn">判斷是否適合</button>
         </div>
         <output id="exOut" for="exName" class="ex-out" hidden></output>
+      </div>
+    </section>
+
+    <!-- BMI 測試 -->
+    <section class="box ex" id="bmi" aria-labelledby="bmi-title">
+      <h2 id="bmi-title">BMI 測試</h2>
+      <div class="ex-body">
+        <div class="ex-row">
+          <label for="bmiH">身高（公分）</label>
+          <input type="number" id="bmiH" placeholder="例如：160" min="100" max="250" step="0.1" inputmode="decimal">
+        </div>
+        <div class="ex-row" style="margin-top:12px">
+          <label for="bmiW">體重（公斤）</label>
+          <input type="number" id="bmiW" placeholder="例如：58" min="20" max="250" step="0.1" inputmode="decimal">
+          <button id="bmiBtn" class="btn">計算 BMI</button>
+        </div>
+        <output id="bmiOut" for="bmiH bmiW" class="ex-out" hidden></output>
       </div>
     </section>
 
@@ -528,6 +555,39 @@
   }
   $("exBtn").onclick = judgeExercise;
   $("exName").addEventListener("keydown", e => { if (e.key === "Enter") judgeExercise(); });
+
+  // ===== BMI 測試 =====
+  function calcBMI() {
+    const h = parseFloat($("bmiH").value), w = parseFloat($("bmiW").value);
+    const out = $("bmiOut");
+    out.hidden = false;
+    if (!h || !w) {
+      out.className = "ex-out info"; out.textContent = "請先輸入身高與體重。"; return;
+    }
+    if (h < 100 || h > 250 || w < 20 || w > 250) {
+      out.className = "ex-out info"; out.textContent = "數值似乎不太合理，請確認身高（公分）與體重（公斤）。"; return;
+    }
+    const m = h / 100, bmi = w / (m * m);
+    let cls, label, tip;
+    if (bmi < 18.5)      { cls = "info"; label = "體重過輕"; tip = "建議均衡飲食、增加蛋白質攝取，並搭配肌力訓練。"; }
+    else if (bmi < 24)   { cls = "ok";   label = "健康體位"; tip = "很棒！請繼續維持規律運動與均衡飲食。"; }
+    else if (bmi < 27)   { cls = "warn"; label = "體重過重"; tip = "建議控制飲食份量，每週多做幾次快走、游泳等低衝擊運動。"; }
+    else if (bmi < 30)   { cls = "no";   label = "輕度肥胖"; tip = "建議與醫師或營養師討論，循序漸進地調整飲食與運動。"; }
+    else if (bmi < 35)   { cls = "no";   label = "中度肥胖"; tip = "建議諮詢醫師，擬定安全的體重管理計畫。"; }
+    else                 { cls = "no";   label = "重度肥胖"; tip = "建議盡快諮詢醫師，運動前請先確認身體狀況。"; }
+
+    const lo = (18.5 * m * m).toFixed(1), hi = (23.9 * m * m).toFixed(1);
+    const pos = Math.min(Math.max((bmi - 14) / (36 - 14), 0), 1) * 100;
+    out.className = "ex-out " + cls;
+    out.innerHTML = `你的 BMI：<b>${bmi.toFixed(1)}</b>（${label}）<br>
+      ${tip}<br>健康體重範圍：約 ${lo} ~ ${hi} 公斤
+      <div class="bmi-bar" aria-hidden="true"><span class="bmi-pin" style="left:${pos}%"></span></div>
+      <div class="bmi-scale" aria-hidden="true"><span>過輕</span><span>正常</span><span>過重</span><span>肥胖</span></div>
+      <small>＊BMI 僅供參考，長者請以醫師評估為主。</small>`;
+    if (cls === "ok") { const r = $("bmiBtn").getBoundingClientRect(); celebrate(r.left + r.width / 2, r.top, "很健康！👍"); }
+  }
+  $("bmiBtn").onclick = calcBMI;
+  ["bmiH", "bmiW"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") calcBMI(); }));
 
   // ===== 鋼琴 =====
   let actx;
