@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>樂齡復健 - 首頁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bpmf+Huninn&display=swap">
 <style>
   :root {
     --bg: #faeaff; --panel: #f3f3f3; --line: #777; --ink: #111;
@@ -11,9 +14,10 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-family: "Bpmf Huninn", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     background: var(--bg); color: var(--ink); min-height: 100vh; padding: 24px;
   }
+  button, input { font-family: inherit; }
   .frame { max-width: 1200px; margin: 0 auto; padding: 4px;
     background: linear-gradient(90deg, var(--blue), var(--pink)); border: 2px solid var(--ink); }
   .page { background: var(--bg); border: 2px solid var(--ink); min-height: 640px; padding: 16px 20px 32px; }
@@ -24,10 +28,14 @@
   .avatar svg { width: 36px; height: 36px; }
   .menu { display: flex; flex: 1; flex-wrap: wrap; justify-content: center;
     gap: 8px clamp(16px, 3vw, 44px); list-style: none; }
-  .menu a { color: var(--ink); text-decoration: none; font-size: 1.25rem;
-    padding: 6px 4px; border-bottom: 3px solid transparent; }
-  .menu a:hover, .menu a.active { border-bottom-color: var(--done); }
-  .logout { color: var(--muted); font-size: 1.1rem; }
+  .menu a, .logout { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px;
+    color: var(--ink); text-decoration: none; border-bottom: 3px solid transparent;
+    transition: background .2s, color .2s; }
+  .menu a svg, .logout svg { width: 30px; height: 30px; fill: none; stroke: currentColor;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .menu a:hover, .menu a.active { border-bottom-color: var(--done); background: rgba(122,108,192,.15); color: var(--done); }
+  .menu a:focus-visible, .logout:focus-visible { outline: 3px solid var(--done); outline-offset: 2px; }
+  .logout { color: var(--muted); }
 
   .layout { display: grid; grid-template-columns: 1fr 2.1fr; grid-template-rows: auto 1fr; gap: 24px; }
   .box { background: var(--panel); border: 2px solid var(--line); border-radius: 14px;
@@ -243,6 +251,48 @@
   .pop { position: fixed; pointer-events: none; z-index: 1000; font-weight: 700; font-size: 1.6rem;
     color: var(--done); text-shadow: 0 2px 6px rgba(255,255,255,.9); white-space: nowrap; transform: translateX(-50%); }
 
+  /* ===== WEEK 15 作業：動態課程卡 ===== */
+  .hw { margin-top: 24px; padding-bottom: 24px; }
+  .hw-body { padding: 8px 28px 0; display: flex; justify-content: center; }
+  .hw .card { width: min(100%, 360px); background: #fff; border: 2px solid var(--line);
+    border-radius: 18px; padding: 16px; }
+  /* 01 字體：標題大字＋紫色，內文小字＋深灰 */
+  .hw .card h2 { font-size: 1.9rem; text-align: left; padding: 14px 0 4px; color: var(--done); }
+  .hw .card p  { font-size: 1.1rem; line-height: 1.7; color: #444; }
+  .hw .card .step { font-size: 1rem; color: var(--done); }
+  .hw #hwText.swap { animation: cardIn .4s ease-out; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* 黑色按鈕：按下 → 文字發光 → 下一個動作 */
+  .hw .card .sign { display: block; width: 100%; min-height: 76px; margin-top: 14px; padding: 16px;
+    border: 0; border-radius: 12px; background: #181b27; text-align: center;
+    font-size: 2rem; line-height: 1.3; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+  .hw .card .sign:hover { box-shadow: 0 6px 16px rgba(24,27,39,.45); }
+  .hw .card .sign:active { transform: scale(.97); }
+  .hw .card .sign:focus-visible { outline: 3px solid var(--done); outline-offset: 3px; }
+  .hw .sign > span { display: inline-block; margin: 0 .08em; color: #a7a300; text-shadow: none;
+    animation: glow 2s ease-in-out infinite; }
+  @keyframes glow {
+    0%, 100% { color: #a7a300; text-shadow: none; }
+    50%      { color: #fff900; text-shadow: 0 0 8px #fff000, 0 0 20px #ff6c00; }
+  }
+  /* 04 節奏：nth-child 讓四個字依序開始 */
+  .hw .sign > span:nth-child(1) { animation-delay: 0s; }
+  .hw .sign > span:nth-child(2) { animation-delay: .2s; }
+  .hw .sign > span:nth-child(3) { animation-delay: .4s; }
+  .hw .sign > span:nth-child(4) { animation-delay: .6s; }
+  .hw .sign.lit > span { animation-name: flash; animation-duration: .5s;
+    animation-iteration-count: 1; animation-fill-mode: both; animation-timing-function: ease-out; }
+  @keyframes flash {
+    0%   { color: #a7a300; text-shadow: none; transform: scale(1); }
+    60%  { transform: scale(1.25); }
+    100% { color: #fff900; text-shadow: 0 0 10px #fff000, 0 0 28px #ff6c00, 0 0 44px #ff6c00; transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hw #hwText.swap { animation: none; }
+    .hw .sign > span, .hw .sign.lit > span { animation: none; color: #fff5cc; text-shadow: none; }
+    .hw .sign.lit > span { color: #fff900; text-shadow: 0 0 8px #fff000, 0 0 20px #ff6c00; }
+  }
+
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
     .tasks { grid-row: auto; }
@@ -264,16 +314,17 @@
         </svg>
       </div>
       <ul class="menu">
-        <li><a href="#home" class="active">首頁</a></li>
-        <li><a href="#courses">復健課程</a></li>
-        <li><a href="#video">推薦影片</a></li>
-        <li><a href="#quiz">復健測驗</a></li>
-        <li><a href="#exercise">運動檢查</a></li>
-        <li><a href="#bmi">BMI測試</a></li>
-        <li><a href="#piano">鋼琴</a></li>
-        <li><a href="#quiz-result" id="navScore">成績紀錄</a></li>
+        <li><a href="#home" class="active" aria-label="首頁" title="首頁" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a></li>
+        <li><a href="#courses" aria-label="復健課程" title="復健課程"><svg viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></a></li>
+        <li><a href="#video" aria-label="推薦影片" title="推薦影片"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></a></li>
+        <li><a href="#quiz" aria-label="復健測驗" title="復健測驗"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg></a></li>
+        <li><a href="#exercise" aria-label="運動檢查" title="運動檢查"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></a></li>
+        <li><a href="#bmi" aria-label="BMI測試" title="BMI測試"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M12 10l2-2"/></svg></a></li>
+        <li><a href="#piano" aria-label="鋼琴" title="鋼琴"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14"/></svg></a></li>
+        <li><a href="#homework" aria-label="動態課程卡" title="動態課程卡"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></a></li>
+        <li><a href="#quiz-result" id="navScore" aria-label="成績紀錄" title="成績紀錄"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M10 17h4M8 21h8"/></svg></a></li>
       </ul>
-      <a href="#" class="logout">登出</a>
+      <a href="#" class="logout" aria-label="登出" title="登出"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></a>
     </nav>
 
     <main class="layout">
@@ -366,6 +417,21 @@
           <button class="btn" id="pDemo">播放小星星</button>
         </div>
         <p class="p-tip">用滑鼠或手指點琴鍵，也可以用鍵盤：Z X C V B N M（下排白鍵）、Q W E R T Y U（上排白鍵），S D G H J 與 2 3 5 6 7 是黑鍵。</p>
+      </div>
+    </section>
+
+    <!-- WEEK 15 作業：動態課程卡 -->
+    <section class="box hw" id="homework" aria-labelledby="hw-title">
+      <h2 id="hw-title">動態課程卡</h2>
+      <div class="hw-body">
+        <article class="card">
+          <div id="hwText" aria-live="polite">
+            <p class="step" id="hwStep">動作 1 / 5</p>
+            <h2 id="hwTitle">肩膀伸展</h2>
+            <p id="hwDesc">坐著，雙肩慢慢向後畫圓，做 10 下。動作放慢，記得自然呼吸。</p>
+          </div>
+          <button type="button" class="sign" id="hwSign" aria-label="樂齡復健：按下後換下一個動作"><span>樂</span><span>齡</span><span>復</span><span>健</span></button>
+        </article>
       </div>
     </section>
 
@@ -646,6 +712,36 @@
   });
   $("pDemo").onclick = () => {
     [60,60,67,67,69,69,67,65,65,64,64,62,62,60].forEach((m, i) => setTimeout(() => press(m), i * 420));
+  };
+
+  // ===== 動態課程卡：按黑色按鈕 → 文字發光 → 下一個動作 =====
+  const moves = [
+    { name: "肩膀伸展", desc: "坐著，雙肩慢慢向後畫圓，做 10 下。動作放慢，記得自然呼吸。" },
+    { name: "膝蓋彎曲", desc: "坐在穩固的椅子上，慢慢伸直一隻腳再彎回，左右各 10 次。" },
+    { name: "坐站練習", desc: "雙腳與肩同寬，膝蓋對準腳尖，慢慢站起再坐下，做 8 次。" },
+    { name: "手臂上舉", desc: "雙手慢慢往上舉到舒適的高度，停 2 秒再放下，做 10 次。" },
+    { name: "平衡訓練", desc: "一手扶著穩固的椅背，單腳站 10 秒後換腳，每邊做 3 次。" },
+  ];
+  let mi = 0, hwBusy = false;
+  const hwSign = $("hwSign"), hwText = $("hwText");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  function showMove() {
+    const m = moves[mi];
+    $("hwStep").textContent = `動作 ${mi + 1} / ${moves.length}`;
+    $("hwTitle").textContent = m.name;
+    $("hwDesc").textContent = m.desc;
+    hwText.classList.remove("swap"); void hwText.offsetWidth; hwText.classList.add("swap");
+  }
+  hwSign.onclick = () => {
+    if (hwBusy) return;
+    hwBusy = true;
+    hwSign.classList.add("lit");                       // 四個字依序發光
+    setTimeout(() => {
+      mi = (mi + 1) % moves.length;                    // 第 5 個之後回到第 1 個
+      showMove();
+      hwSign.classList.remove("lit");
+      hwBusy = false;
+    }, reduceMotion.matches ? 400 : 1200);
   };
 
   showQuestion();
